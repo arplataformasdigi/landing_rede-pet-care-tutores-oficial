@@ -2,7 +2,23 @@
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bibi &amp; Caju | Rede Pet Care</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#2a211f;font:18px/1.65 Manrope,Arial,sans-serif}header,main{max-width:1150px;margin:auto;padding:20px clamp(18px,5vw,64px)}header{border-bottom:1px solid #dfd4c4}a{color:#563a79}header a{color:inherit;font-weight:bold;text-decoration:none}section{margin:38px 0 55px}.intro,.tag{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(38px,5vw,68px)}h2{font-size:clamp(29px,4vw,44px)}img{display:block;width:100%;border-radius:20px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.social{display:flex;flex-wrap:wrap;gap:10px}.social a,button{display:inline-flex;align-items:center;gap:9px;border-radius:24px;padding:9px 17px;background:#efe4fa;color:#462960;font-weight:bold;text-decoration:none}.social svg{width:21px;height:21px;fill:currentColor}.tag{background:#efe4da;border-radius:24px;padding:5%;grid-template-columns:1fr 1.5fr}button{border:0;background:#ded1e8;font-size:16px}@media (max-width: 720px) {
+*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#2a211f;font:18px/1.65 Manrope,Arial,sans-serif}header,main{max-width:1150px;margin:auto;padding:20px clamp(18px,5vw,64px)}header{border-bottom:1px solid #dfd4c4}a{color:#563a79}header a{color:inherit;font-weight:bold;text-decoration:none}section{margin:38px 0 55px}.intro,.tag{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}h1,h2{line-height:1.07;letter-spacing:-.045em}h1{font-size:clamp(38px,5vw,68px)}h2{font-size:clamp(29px,4vw,44px)}img{display:block;width:100%;border-radius:20px}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.social{display:flex;flex-wrap:wrap;gap:10px}.social a{display:inline-flex;align-items:center;gap:9px;border-radius:24px;padding:9px 17px;background:#efe4fa;color:#462960;font-weight:bold;text-decoration:none}.social svg{width:21px;height:21px;fill:currentColor}.tag{background:#efe4da;border-radius:24px;padding:5%;grid-template-columns:1fr 1.5fr}
+.tag button {
+  display: block;
+  max-width: 100%;
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #543167;
+  color: white;
+  opacity: 1;
+  font: 700 18px/1.35 Manrope, Arial, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
   .intro, .tag {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -12,6 +28,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
+  .tag button { width: 100%; }
   main img { height: auto; }
 }
 @media(max-width:900px){.app-footer{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:36px 24px!important}}@media(max-width:540px){.app-footer{grid-template-columns:1fr!important}}
