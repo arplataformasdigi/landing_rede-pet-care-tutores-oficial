@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1370464811859542&ev=PageView&noscript=1"
     -webkit-backdrop-filter: blur(20px);
     z-index: 999;
     flex-direction: column;
-    padding: 100px 28px 40px;
+    padding: 100px 28px 40px; overflow-y: auto;
     gap: 16px;
     transform: translateY(-100%);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
@@ -127,9 +127,7 @@ src="https://www.facebook.com/tr?id=1370464811859542&ev=PageView&noscript=1"
       align-items: center;
       justify-content: center;
     }
-    .mobile-nav-drawer {
-      display: flex;
-    }
+
 
     .app-header {
       padding: 18px 20px !important;
@@ -306,7 +304,7 @@ src="https://www.facebook.com/tr?id=1370464811859542&ev=PageView&noscript=1"
       <div style="display:flex;align-items:center;gap:12px">
         <a href="https://app.redepetcare.com.br" class="header-cta" style="background:#D98A5A;color:#271A38;font:700 15px Sora,sans-serif;padding:12px 22px;border-radius:13px;border:none;cursor:pointer;flex-shrink:0;white-space:nowrap;text-decoration:none;display:inline-block">Começar grátis</a>
         
-        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Abrir Menu Nav Mobile" onclick="toggleMobileMenu()">
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNavDrawer">
           <svg id="hamburgerIcon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
           <svg id="closeIcon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
@@ -314,10 +312,10 @@ src="https://www.facebook.com/tr?id=1370464811859542&ev=PageView&noscript=1"
     </header>
 
     <nav class="mobile-nav-drawer" id="mobileNavDrawer">
-      <a href="#co-gestores" onclick="toggleMobileMenu()">Co-Gestores</a>
-      <a href="#recursos" onclick="toggleMobileMenu()">Recursos</a>
-      <a href="#pet-friendly" onclick="toggleMobileMenu()">Pet Friendly</a>
-      <a href="#depoimentos" onclick="toggleMobileMenu()">Depoimentos</a> <a href="bibi-e-caju.html" style="color:inherit;text-decoration:none">Bibi &amp; Caju</a>
+      <a href="#co-gestores">Co-Gestores</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#pet-friendly">Pet Friendly</a>
+      <a href="#depoimentos">Depoimentos</a> <a href="bibi-e-caju.html" style="color:inherit;text-decoration:none">Bibi &amp; Caju</a>
       <a href="https://app.redepetcare.com.br" class="mobile-nav-cta">Começar grátis →</a>
     </nav>
 
@@ -638,24 +636,30 @@ src="https://www.facebook.com/tr?id=1370464811859542&ev=PageView&noscript=1"
 </div>
 </x-dc>
 <script>
-function toggleMobileMenu() {
+function setMobileMenu(open) {
+  const button = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileNavDrawer');
-  const hamburger = document.getElementById('hamburgerIcon');
-  const close = document.getElementById('closeIcon');
-  if (!drawer) return;
-  const isActive = drawer.classList.contains('active');
-  if (isActive) {
-    drawer.classList.remove('active');
-    if (hamburger) hamburger.style.display = 'block';
-    if (close) close.style.display = 'none';
-    document.body.style.overflow = '';
-  } else {
-    drawer.classList.add('active');
-    if (hamburger) hamburger.style.display = 'none';
-    if (close) close.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-  }
+  if (!button || !drawer) return;
+  drawer.classList.toggle('active', open);
+  drawer.inert = !open;
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  document.getElementById('hamburgerIcon').style.display = open ? 'none' : 'block';
+  document.getElementById('closeIcon').style.display = open ? 'block' : 'none';
+  document.body.style.overflow = open ? 'hidden' : '';
 }
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('#mobileMenuBtn');
+  if (button) setMobileMenu(button.getAttribute('aria-expanded') !== 'true');
+  else if (event.target.closest('#mobileNavDrawer a')) setMobileMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.querySelector('#mobileNavDrawer.active')) {
+    setMobileMenu(false);
+    document.getElementById('mobileMenuBtn').focus();
+  }
+});
 </script>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
